@@ -393,29 +393,42 @@ footer a{color:var(--ink);font-weight:600}
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:45}
 .ov[hidden]{display:none}
-.cart{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#0b0b10;border-left:1px solid #ffffff1a;z-index:50;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
-.cart.open{transform:none;visibility:visible;transition:transform .25s}
-.ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #ffffff1a}
-.ch h2{font-size:32px}
+/* Panel del pedido: la lista y los datos se desplazan juntos; abajo queda fijo solo el total y los botones de envío */
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(470px,100%);background:#0b0b10;border-left:1px solid #ffffff1a;box-shadow:-30px 0 80px #000a;z-index:50;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s .32s}
+.cart.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #ffffff1a}
+.ch h2{font-size:32px;display:flex;align-items:baseline;gap:10px}
+.ch h2 small{font:600 14px Inter,sans-serif;color:var(--mute);text-transform:none;letter-spacing:0}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:none;font-size:22px;cursor:pointer}
-.cbody{flex:1;overflow:auto;padding:4px 18px}
-.cbody ul{list-style:none;margin:0;padding:0}
-.ln{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff14}
-.mini{width:44px;height:58px;border-radius:10px;object-fit:cover;display:block}
-.lt b{display:block;font-weight:600}
-.lt span{font-size:14px;color:var(--mute)}
-.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
-.qty button{width:36px;height:36px;border-radius:10px;border:1px solid #ffffff33;background:none;font-size:18px;cursor:pointer}
-.qty span{min-width:22px;text-align:center;font-weight:600;color:var(--ink)}
-.lp{font-weight:700;white-space:nowrap}
-.none{padding:40px 0;text-align:center;color:var(--mute)}
-.cf{border-top:1px solid #ffffff1a;padding:14px 18px 18px;display:grid;gap:10px}
-.cf label{font-size:14px;font-weight:600;display:grid;gap:4px}
-.cf input,.cf select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #ffffff2a;background:#07070b;font-size:16px;width:100%}
+.cbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 22px 24px;display:grid;align-content:start;gap:24px}
+.cbody ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:18px;background:#13131b;border:1px solid #ffffff12}
+.mini{width:72px;height:90px;border-radius:12px;object-fit:cover;display:block}
+.ph0{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#ff2d3f33,transparent 65%),#1b1b25;border:1px solid #ffffff1f}
+.ph0 svg{width:26px;height:40px}
+.lt{display:grid;gap:2px}
+.lt b{font-weight:600;font-size:16px}
+.lt>span{font-size:13px;color:var(--mute)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.qty{display:flex;align-items:center;gap:2px;padding:2px;border-radius:999px;border:1px solid #ffffff26}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:none;font-size:18px;line-height:1;cursor:pointer}
+.qty button:hover{background:#ffffff14}
+.qty span{min-width:24px;text-align:center;font-weight:600;color:var(--ink)}
+.lp{font-weight:700;font-size:16px;white-space:nowrap}
+.none{padding:48px 0;text-align:center;color:var(--mute)}
+.fields{display:grid;gap:12px}
+.fields[hidden]{display:none}
+.subh{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.fields input,.fields select{min-height:46px;padding:0 12px;border-radius:12px;border:1px solid #ffffff2a;background:#07070b;font-size:16px;width:100%}
+.cf{border-top:1px solid #ffffff1a;padding:14px 22px 18px;display:grid;gap:10px}
 .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .two2 .btn{padding:0 12px;font-size:14px;min-height:46px}
-.ph0{display:grid;place-items:center;width:44px;height:58px;border-radius:10px;background:linear-gradient(135deg,#ff2d3f,#b31bff);font:800 15px Inter,sans-serif;color:#fff}
-.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 28px Anton,Impact,sans-serif;padding-top:4px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 28px Anton,Impact,sans-serif}
+@media (prefers-reduced-motion:reduce){
+.cart{transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility 0s .32s!important}
+.cart.open{transition:transform .32s cubic-bezier(.2,.7,.2,1)!important}
+}
 .tot span:last-child{text-align:right;font-size:clamp(20px,6vw,28px)}
 #send[aria-disabled=true],#send2[aria-disabled=true]{opacity:.45;pointer-events:none}
 .st{margin:0;font-size:14px;color:var(--mute);min-height:1em}
@@ -426,12 +439,17 @@ footer a{color:var(--ink);font-weight:600}
 </style>
 <div class="ov" id="ov" hidden></div>
 <aside class="cart" id="cart" aria-label="Tu pedido" aria-hidden="true">
-<div class="ch"><h2>Tu pedido</h2><button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></div>
-<div class="cbody"><ul id="lines"></ul></div>
-<div class="cf">
+<div class="ch"><h2>Tu pedido <small id="cnt"></small></h2><button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></div>
+<div class="cbody">
+<ul id="lines"></ul>
+<div class="fields" id="fields">
+<p class="subh">Tus datos</p>
 <label for="fName">Tu nombre<input id="fName" autocomplete="name" placeholder="Nombre y apellido"></label>
 <div class="two2"><label for="fPay">Pago<select id="fPay"><option>Efectivo</option><option>Transferencia bancaria</option><option>Mercado Pago (hasta 12 cuotas)</option></select></label><label for="fDel">Entrega<select id="fDel"><option>Retiro en Montevideo</option><option>Retiro en Salto</option><option>Envío al interior</option><option>Envío en Montevideo</option></select></label></div>
 <label for="fNote">Comentario (opcional)<input id="fNote" placeholder="Ciudad, horario, dudas"></label>
+</div>
+</div>
+<div class="cf">
 <div class="tot"><span>Total</span><span id="total">US$ 0</span></div>
 <a class="btn b-red" id="send" href="https://wa.me/59892249092" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido al 092 249 092</a>
 <div class="two2"><a class="btn b-line" id="send2" href="https://wa.me/59894543543" target="_blank" rel="noopener" aria-disabled="true">O al 094 543 543</a><button class="btn b-line" id="copy" type="button">Copiar pedido</button></div>
@@ -666,8 +684,12 @@ function updateSend() {
 function renderCart() {
   const L = lines();
   const n = L.reduce((a, x) => a + x.l.q, 0);
-  $('#lines').innerHTML = L.length ? L.map((x, i) => `<li class="ln" data-i="${i}">${x.r.img ? `<img class="mini" src="${src(x.r.img)}" alt="">` : '<span class="mini ph0" aria-hidden="true">iM</span>'}<div class="lt"><b>${esc(x.r.name)}</b><span>${esc(x.r.sub)}</span><div class="qty"><button type="button" data-q="-1" aria-label="Quitar uno">−</button><span>${x.l.q}</span><button type="button" data-q="1" aria-label="Agregar uno">+</button></div></div><b class="lp">${pr(x) || 'A consultar'}</b></li>`).join('')
+  // los modelos de la lista de precios no tienen foto: se muestra un celular dibujado
+  const ph = '<span class="mini ph0" aria-hidden="true"><svg viewBox="0 0 26 40" fill="none" stroke-width="2"><rect x="1" y="1" width="24" height="38" rx="6" stroke="#ffffffcc"/><rect x="5" y="5" width="8" height="8" rx="3" stroke="#ff2d3f"/></svg></span>';
+  $('#lines').innerHTML = L.length ? L.map((x, i) => `<li class="ln" data-i="${i}">${x.r.img ? `<img class="mini" src="${src(x.r.img)}" alt="">` : ph}<div class="lt"><b>${esc(x.r.name)}</b><span>${esc(x.r.sub)}</span><div class="lrow"><div class="qty"><button type="button" data-q="-1" aria-label="Quitar uno">−</button><span>${x.l.q}</span><button type="button" data-q="1" aria-label="Agregar uno">+</button></div><b class="lp">${pr(x) || 'A consultar'}</b></div></div></li>`).join('')
     : '<li class="none">Todavía no agregaste ningún iPhone.</li>';
+  $('#cnt').textContent = n ? '· ' + n + (n === 1 ? ' equipo' : ' equipos') : '';
+  $('#fields').hidden = !L.length;
   $('#total').textContent = totalTxt(L);
   const b = $('#badge'); b.textContent = n; b.hidden = !n;
   $('#barN').textContent = 'Ver pedido (' + n + ')';
