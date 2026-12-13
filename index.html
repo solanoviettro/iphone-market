@@ -267,6 +267,15 @@ button,input,select{font:inherit;color:inherit}
 .main img.fade{animation:imgIn .4s ease both}
 .price.fade{animation:imgIn .3s ease both}
 @keyframes imgIn{from{opacity:0;transform:scale(1.03)}}
+/* Con "menos movimiento" activado (Windows con animaciones apagadas): solo fundido de opacidad, sin desplazamientos */
+@keyframes fadeOnly{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+.vit{transition:--sc .6s ease!important}
+.detail>*{transition:opacity .2s ease!important}
+.detail.out>*{transform:none}
+.detail.in .gal,.detail.in .info>*{animation:fadeOnly .4s ease both!important}
+.main img.fade,.price.fade{animation:fadeOnly .3s ease both!important}
+}
 @media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.it{flex-basis:132px}.pf{width:132px}.ring2{width:124px}.shelf{padding-inline:calc(50% - 66px)}.arrow{top:125px}}
 </style>
 <section class="vit" id="vitrina">
@@ -532,7 +541,7 @@ function setActive(id, fromScroll) {
 function swapDetail() {
   const d = $('#detail');
   clearTimeout(swapT);
-  if (reduce || !d.querySelector('.gal')) { d.classList.remove('out', 'in'); renderDetail(); return; }
+  if (!d.querySelector('.gal')) { d.classList.remove('out', 'in'); renderDetail(); return; }
   d.classList.remove('in'); d.classList.add('out');
   swapT = setTimeout(() => { renderDetail(); d.classList.remove('out'); void d.offsetWidth; d.classList.add('in'); }, 160);
 }
@@ -596,7 +605,7 @@ $('#detail').addEventListener('click', e => {
   if (a === 'img') s.im = +i; else s.k = +i;
   $('#detail').classList.remove('in');   // no repetir la entrada completa, solo fundir lo que cambia
   renderDetail();
-  if (!reduce) { const f = $(a === 'img' ? '#detail .main img' : '#detail .price'); if (f) f.classList.add('fade'); }
+  { const f = $(a === 'img' ? '#detail .main img' : '#detail .price'); if (f) f.classList.add('fade'); }
   const nb = document.querySelector(`#detail [data-a="${a}"][data-i="${i}"]`);
   if (nb) nb.focus();
 });
