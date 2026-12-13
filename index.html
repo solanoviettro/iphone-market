@@ -252,6 +252,21 @@ button,input,select{font:inherit;color:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .add.ok{background:#fff;color:#050507;box-shadow:none}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
+@property --sc{syntax:'<color>';inherits:true;initial-value:#ff2d3f}
+.vit{transition:--sc .7s ease}
+.detail>*{transition:opacity .16s ease,transform .16s ease}
+.detail.out>*{opacity:0;transform:translateY(6px);pointer-events:none}
+.detail.in .gal,.detail.in .info>*{animation:dIn .55s cubic-bezier(.2,.7,.2,1) both}
+.detail.in .info>:nth-child(2){animation-delay:.05s}
+.detail.in .info>:nth-child(3){animation-delay:.09s}
+.detail.in .info>:nth-child(4){animation-delay:.13s}
+.detail.in .info>:nth-child(5){animation-delay:.17s}
+.detail.in .info>:nth-child(6){animation-delay:.21s}
+.detail.in .info>:nth-child(7){animation-delay:.25s}
+@keyframes dIn{from{opacity:0;transform:translateY(14px)}}
+.main img.fade{animation:imgIn .4s ease both}
+.price.fade{animation:imgIn .3s ease both}
+@keyframes imgIn{from{opacity:0;transform:scale(1.03)}}
 @media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.it{flex-basis:132px}.pf{width:132px}.ring2{width:124px}.shelf{padding-inline:calc(50% - 66px)}.arrow{top:125px}}
 </style>
 <section class="vit" id="vitrina">
@@ -495,7 +510,7 @@ $('#precios').addEventListener('click', e => {
 /* ---------- Vitrina ---------- */
 const sel = {};
 P.forEach(p => sel[p.id] = {k:0, im:0});
-let cond = 'todos', shown = [], curId = null, shelfRaf = 0;
+let cond = 'todos', shown = [], curId = null, shelfRaf = 0, swapT = 0, idleT = 0, lockT = 0, locked = false;
 const shelf = $('#shelf');
 const from = p => p.caps ? (p.caps.length > 1 ? 'Desde ' : '') + fmt(Math.min(...p.caps.map(c => c[1]))) : 'Consultar precio';
 function renderShelf() {
@@ -505,11 +520,21 @@ function renderShelf() {
   curId = null;
   if (shown.length) setActive(shown[0].id); else $('#detail').innerHTML = '<p class="empty">No hay equipos en esta línea por ahora.</p>';
 }
-function setActive(id) {
+// Cambio de equipo: el estante se marca al instante; el detalle sale con un fundido corto y entra escalonado.
+// Al deslizar el estante, el detalle espera a que se frene para no parpadear con cada equipo que pasa.
+function setActive(id, fromScroll) {
   if (id === curId) return;
   curId = id;
   $$('.it').forEach(el => el.classList.toggle('on', el.dataset.id === id));
-  renderDetail();
+  clearTimeout(idleT);
+  if (fromScroll) idleT = setTimeout(swapDetail, 140); else swapDetail();
+}
+function swapDetail() {
+  const d = $('#detail');
+  clearTimeout(swapT);
+  if (reduce || !d.querySelector('.gal')) { d.classList.remove('out', 'in'); renderDetail(); return; }
+  d.classList.remove('in'); d.classList.add('out');
+  swapT = setTimeout(() => { renderDetail(); d.classList.remove('out'); void d.offsetWidth; d.classList.add('in'); }, 160);
 }
 function renderDetail() {
   const p = P.find(x => x.id === curId); if (!p) return;
@@ -533,17 +558,20 @@ ${cp ? `<b class="price">${fmt(cp[1])}</b><p class="note" style="margin:-8px 0 0
 }
 function goTo(i) {
   const items = $$('.it'); if (!items[i]) return;
+  // mientras el estante se desliza hasta el elegido, ignorar los equipos intermedios
+  locked = true; clearTimeout(lockT); lockT = setTimeout(() => { locked = false; }, 700);
   items[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest'});
   setActive(items[i].dataset.id);
 }
+shelf.addEventListener('scrollend', () => { locked = false; clearTimeout(lockT); });
 shelf.addEventListener('scroll', () => {
-  if (shelfRaf) return;
+  if (locked || shelfRaf) return;
   shelfRaf = requestAnimationFrame(() => {
     shelfRaf = 0;
     const box = shelf.getBoundingClientRect(), mid = box.left + box.width / 2;
     let best = null, bd = 1e9;
     $$('.it').forEach(el => { const b = el.getBoundingClientRect(); const d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = el; } });
-    if (best) setActive(best.dataset.id);
+    if (best) setActive(best.dataset.id, true);
   });
 }, {passive: true});
 shelf.addEventListener('click', e => { const it = e.target.closest('.it'); if (it) goTo($$('.it').indexOf(it)); });
@@ -566,7 +594,9 @@ $('#detail').addEventListener('click', e => {
   }
   const i = b.dataset.i;
   if (a === 'img') s.im = +i; else s.k = +i;
+  $('#detail').classList.remove('in');   // no repetir la entrada completa, solo fundir lo que cambia
   renderDetail();
+  if (!reduce) { const f = $(a === 'img' ? '#detail .main img' : '#detail .price'); if (f) f.classList.add('fade'); }
   const nb = document.querySelector(`#detail [data-a="${a}"][data-i="${i}"]`);
   if (nb) nb.focus();
 });
