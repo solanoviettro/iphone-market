@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Market</title>
+<meta name="claude:search" content="Tienda online de iPhones nuevos y seminuevos con estética de lanzamiento: fondo negro con neón rojo, un iPhone 15 Pro titanio real (fotos del propio equipo) que flota y gira al hacer scroll, lista de precios (nuevos en dólares, seminuevos en pesos), retiro en Montevideo y Salto y una vitrina de equipos con fotos reales. Se arma el pedido y se envía por WhatsApp; también cotiza el iPhone usado como parte de pago. Parecida a una landing de producto premium o un e-commerce de celulares.">
+<link rel="preload" as="image" href="img/p15-back.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product launch at night, the brand's own neon
+   IDEA a dark showroom: one real iPhone floating and turning as you scroll, then a row of them to pick from
+   PICTURE a CSS 3D iPhone (real photo back, metal sides, dark glass front) floating over a wine glow; shelf of real photos
+   COLOUR black ground, red neon #ff2d3f, wine light, chrome letters
+   TYPE Anton uppercase (from their posts) + Inter
+   LAYOUT story: text left, sticky phone right; phone: sticky phone on top, text beneath */
+:root{color-scheme:dark;--bg:#050507;--ink:#f4f4f7;--mute:#a2a4b3;--line:#25252f;--surf:#0e0e14;--red:#ff2d3f;--vio:#b31bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.b-red{background:linear-gradient(100deg,#ff2d3f,#e0218a 60%,#b31bff);color:#fff;box-shadow:0 0 24px #ff2d3f55}
+.b-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff55}
+.b-line:hover{background:#ffffff12}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:#050507e6;border-bottom:1px solid #ffffff14}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none;font:700 14px Inter,sans-serif;letter-spacing:.2em}
+.mark{flex:none;width:38px;height:38px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#ff2d3f,#b31bff);box-shadow:0 0 14px #ff2d3f66}
+.mark i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#050507;font:800 15px Inter,sans-serif;font-style:normal;letter-spacing:-.04em;color:#fff}
+.nav{display:flex;gap:2px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px}
+.nav a:hover{background:#ffffff12}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff33;background:none;font-weight:600;cursor:pointer}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.badge[hidden]{display:none}
+.bump{animation:bump .4s ease}
+@keyframes bump{40%{transform:scale(1.35)}}
+@media(max-width:760px){.nav{display:none}.logo>span:last-child{display:none}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#inicio" aria-label="iPhone Market, inicio"><span class="mark" aria-hidden="true"><i>iM</i></span><span>IPHONE MARKET</span></a>
+<nav class="nav" aria-label="Secciones"><a href="#precios">Precios</a><a href="#vitrina">En stock</a><a href="#parte-de-pago">Parte de pago</a><a href="#contacto">Contacto</a></nav>
+<button class="cartbtn" id="openCart" type="button" aria-label="Ver pedido">Pedido <span class="badge" id="badge" hidden>0</span></button>
+</div>
+</header>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.stage{--pw:min(clamp(150px,18vw,240px),calc((100svh - 220px)/2.5));grid-column:2;grid-row:1;position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;display:grid;place-items:center}
+.key{position:absolute;inset:0;background:radial-gradient(55% 60% at 100% 42%,#9e1b4f55,transparent 70%),radial-gradient(40% 50% at 0% 70%,#5a1a4a40,transparent 70%)}
+.g{position:absolute;inset:6%;opacity:0;transition:opacity .8s;background:radial-gradient(closest-side circle at 50% 50%,var(--gc) 0%,transparent 100%)}
+.g.on{opacity:.5}
+.chrome{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*.62) minmax(0,1fr);align-items:center;padding-bottom:calc(var(--pw)*.34);font:400 calc(var(--pw)*1.32)/.8 Anton,Impact,sans-serif;pointer-events:none;user-select:none}
+.chrome span{background:linear-gradient(180deg,#f6f6f8 0%,#b8bbc5 26%,#efd9ff 43%,#a9e4ff 50%,#ffe3b3 57%,#8d909b 72%,#26272d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.72;transform:scaleY(1.75)}
+.chrome span:first-child{grid-column:1;justify-self:end}
+.chrome span:last-child{grid-column:3;justify-self:start}
+.floor{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#05050700,#050507 85%)}
+.rig{position:relative;display:grid;place-items:center;padding-bottom:calc(var(--pw)*.34);perspective:1300px}
+.pool{position:absolute;bottom:0;left:50%;width:calc(var(--pw)*1.5);height:calc(var(--pw)*.22);translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gl) 50%,transparent),transparent);opacity:.8}
+.p3{--W:var(--pw);--H:calc(var(--pw)*2.077);--R:calc(var(--pw)*.18);--T:calc(var(--pw)*.117);width:var(--W);height:var(--H);position:relative;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(200deg);will-change:transform}
+.p3>*{position:absolute}
+.sl,.back,.front{inset:0;border-radius:var(--R)}
+.sl{background:#7d7c77;transform:translateZ(calc(var(--T)*var(--z)))}
+.sl.e{background:#b3b2ac}
+.sd{background:#8d8c87 center/100% 100% no-repeat}
+.sd.l{background-image:url(img/p15-left.jpg)}
+.sd.r{background-image:url(img/p15-right.jpg)}
+.sd.l,.sd.r{width:var(--T);height:calc(var(--H) - var(--R)*2);top:var(--R);left:calc(50% - var(--T)/2)}
+.sd.l{transform:rotateY(-90deg) translateZ(calc(var(--W)/2))}
+.sd.r{transform:rotateY(90deg) translateZ(calc(var(--W)/2))}
+.sd.t,.sd.b{height:var(--T);width:calc(var(--W) - var(--R)*2);left:var(--R);top:calc(50% - var(--T)/2);background:linear-gradient(180deg,#55544f,#a9a8a2 35%,#d4d3ce 50%,#a9a8a2 65%,#55544f)}
+.sd.t{transform:rotateX(90deg) translateZ(calc(var(--H)/2))}
+.sd.b{transform:rotateX(-90deg) translateZ(calc(var(--H)/2))}
+.back{transform:rotateY(180deg) translateZ(calc(var(--T)/2));-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.back img{width:100%;height:100%;display:block}
+.back::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff14,transparent 32%,transparent 60%,#00000040)}
+.front{transform:translateZ(calc(var(--T)/2));-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.front img{width:100%;height:100%;display:block}
+.chips-nav{position:absolute;right:18px;top:50%;translate:0 -50%;display:grid;gap:2px}
+.chips-nav button{width:44px;height:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.chips-nav button::before{content:"";width:9px;height:9px;border-radius:5px;background:#ffffff44;transition:height .3s,background .3s}
+.chips-nav button[aria-current=true]::before{height:26px;background:var(--red);box-shadow:0 0 10px var(--red)}
+.chaps{grid-column:1;grid-row:1;padding-left:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw));padding-right:24px}
+.chap{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:.35;transition:opacity .5s}
+.chap.on{opacity:1}
+.chap h1{font-size:clamp(60px,8.4vw,128px)}
+.chap h2{font-size:clamp(44px,5.6vw,84px)}
+.chap p{margin:0;font-size:18px;max-width:34ch;color:#d9dae2}
+.chap .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.chap h1 em,.chap h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px #ff2d3f99}
+.where{display:flex;flex-wrap:wrap;gap:8px}
+.where span{padding:6px 14px;border-radius:99px;border:1px solid #ffffff2e;font-size:14px;font-weight:600}
+@media(max-width:899px){
+.story{display:block}
+.stage{--pw:min(38vw,calc((54svh - 40px)/2.55));position:sticky;top:64px;height:54svh;z-index:2;background:var(--bg)}
+.chrome{font-size:calc(var(--pw)*.8);grid-template-columns:minmax(0,1fr) calc(var(--pw)*.95) minmax(0,1fr)}
+.chrome span{opacity:.6}
+.chips-nav{display:none}
+.chaps{padding-right:max(5vw,16px)}
+.chap{min-height:64svh;justify-content:flex-start;padding:24px 0 40px}
+.chap p{font-size:17px}
+}
+</style>
+<section class="story" id="inicio">
+<div class="stage" id="stage" style="--gl:#ff2d3f">
+<div class="key"></div>
+<div class="g on" style="--gc:#ff2d3f"></div><div class="g" style="--gc:#9e1b4f"></div><div class="g" style="--gc:#c2415f"></div><div class="g" style="--gc:#b31bff"></div><div class="g" style="--gc:#ff2d3f"></div>
+<div class="chrome" aria-hidden="true"><span>I</span><span>M</span></div>
+<div class="floor"></div>
+<div class="rig" aria-hidden="true">
+<span class="pool" id="pool"></span>
+<div class="p3" id="p3">
+<div class="sl e" style="--z:-.45"></div><div class="sl" style="--z:-.35"></div><div class="sl" style="--z:-.25"></div><div class="sl" style="--z:-.15"></div><div class="sl" style="--z:-.05"></div><div class="sl" style="--z:.05"></div><div class="sl" style="--z:.15"></div><div class="sl" style="--z:.25"></div><div class="sl" style="--z:.35"></div><div class="sl e" style="--z:.45"></div>
+<div class="sd l"></div><div class="sd r"></div><div class="sd t"></div><div class="sd b"></div>
+<div class="back"><img src="img/p15-back.webp" alt=""></div>
+<div class="front"><img src="img/p15-front.webp" alt=""></div>
+</div>
+</div>
+<nav class="chips-nav" aria-label="Ir a sección"><button type="button" aria-current="true" aria-label="Inicio"></button><button type="button" aria-label="Nuevos"></button><button type="button" aria-label="Seminuevos"></button><button type="button" aria-label="Parte de pago"></button><button type="button" aria-label="Envíos"></button></nav>
+</div>
+<div class="chaps">
+<article class="chap on">
+<h1>iPhone<br><em>Market</em></h1>
+<p>iPhones nuevos y seminuevos. Elegí el tuyo, armá el pedido y lo coordinamos por WhatsApp.</p>
+<div class="where"><span>Retiro en Montevideo y Salto</span><span>Envíos a todo el país</span><span>Hasta 12 cuotas</span></div>
+<div class="ctas"><a class="btn b-red" href="#precios">Ver precios</a><a class="btn b-line wa" href="https://wa.me/59892249092" target="_blank" rel="noopener">Escribinos</a></div>
+</article>
+<article class="chap"><h2>Nuevos y <em>sellados</em></h2><p>Del iPhone 16 al iPhone 18 Pro Max, en caja cerrada y con garantía incluida. Desde US$ 925.</p><div class="ctas"><a class="btn b-line" href="#precios">Ver lista de precios</a></div></article>
+<article class="chap"><h2>Seminuevos <em>libres de todo</em></h2><p>Libres de compañía y iCloud, con fotos reales de cada equipo. Desde $ 10.000.</p><div class="ctas"><a class="btn b-line" href="#vitrina">Ver equipos en stock</a></div></article>
+<article class="chap"><h2>Tu iPhone como <em>parte de pago</em></h2><p>Permutamos desde iPhone 11 en adelante, más la diferencia. Contanos cuál tenés y te pasamos una cotización.</p><div class="ctas"><a class="btn b-line" href="#parte-de-pago">Cotizar mi iPhone</a></div></article>
+<article class="chap"><h2>Envíos a <em>todo el país</em></h2><p>Retiro presencial en Montevideo y Salto, o envío a cualquier parte de Uruguay. Pagás en efectivo, por transferencia o en hasta 12 cuotas con Mercado Pago.</p><div class="ctas"><a class="btn b-red" href="#precios">Elegir mi iPhone</a></div></article>
+</div>
+</section>
+
+<style>
+.prices{border-top:1px solid #ffffff12;padding:clamp(48px,7vw,96px) 0;background:radial-gradient(60% 50% at 90% 0%,#b31bff22,transparent 70%),radial-gradient(50% 40% at 0% 100%,#ff2d3f1f,transparent 70%)}
+.phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
+.phead h2{font-size:clamp(44px,6vw,88px)}
+.phead h2 em{font-style:normal;color:var(--red);text-shadow:0 0 22px #ff2d3f99}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.pcol{display:grid;gap:20px}
+.pcard{border-radius:24px;padding:22px;background:#0d0b14;border:1px solid transparent;background-image:linear-gradient(#0d0b14,#0d0b14),linear-gradient(135deg,#ff2d3f,#b31bff);background-origin:border-box;background-clip:padding-box,border-box}
+.pc-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pc-h h3{font-size:30px}
+.chip-g{font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:#ffffff12}
+.pt{width:100%;border-collapse:collapse;font-size:16px}
+.pt th{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:1px solid #ffffff1a}
+.pt th.num,.pt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt td{padding:9px 8px;border-bottom:1px solid #ffffff0f}
+.pt tr:last-child td{border-bottom:0}
+.pt td:first-child{font-weight:600}
+.pt td:last-child,.pt th:last-child{width:48px;text-align:right}
+.pt th.uyu{color:#fff}
+.sl2{color:var(--red);font-weight:700;margin-right:10px;font-style:italic}
+.plus{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff33;background:none;font-size:20px;line-height:1;cursor:pointer}
+.plus:hover{border-color:var(--red);color:var(--red)}
+.plus.ok{background:var(--red);border-color:var(--red);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;font-size:16px;color:#e4e4ea}
+.facts b{color:#fff}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pt{font-size:14px}.pt td{padding:8px 4px}.pt th{padding:6px 4px}.pcard{padding:16px}.sl2{margin-right:6px}}
+</style>
+<section class="prices" id="precios">
+<div class="wrap">
+<div class="phead"><h2>Lista de <em>precios</em></h2><p class="note">Tocá + para sumar un modelo a tu pedido.</p></div>
+<div class="pgrid">
+<div class="pcol">
+<div class="pcard">
+<div class="pc-h"><h3>Nuevos y sellados</h3><span class="chip-g">Garantía incluida</span></div>
+<table class="pt" id="ptNew"><thead><tr><th>Modelo</th><th class="num uyu">USD</th><th><span class="sr">Pedir</span></th></tr></thead><tbody></tbody></table>
+</div>
+<div class="pcard">
+<div class="pc-h"><h3>Información importante</h3></div>
+<ul class="facts">
+<li><span class="sl2">/</span><span>Permutamos desde <b>iPhone 11</b> en adelante, más la diferencia.</span></li>
+<li><span class="sl2">/</span><span>Totalmente <b>libres</b> de compañía y iCloud.</span></li>
+<li><span class="sl2">/</span><span>Mercado Pago hasta <b>12 cuotas</b> (10% de interés).</span></li>
+<li><span class="sl2">/</span><span>Efectivo o transferencia bancaria.</span></li>
+<li><span class="sl2">/</span><span>Retiro presencial en <b>Montevideo y Salto</b>.</span></li>
+<li><span class="sl2">/</span><span>Envíos a todo el país.</span></li>
+</ul>
+</div>
+</div>
+<div class="pcard">
+<div class="pc-h"><h3>Seminuevos</h3><span class="chip-g">Libres de compañía e iCloud</span></div>
+<table class="pt" id="ptUsed"><thead><tr><th>Modelo</th><th class="num uyu">UYU</th><th><span class="sr">Pedir</span></th></tr></thead><tbody></tbody></table>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.vit{position:relative;padding:clamp(48px,7vw,96px) 0;border-top:1px solid #ffffff12;overflow:hidden}
+.halo{position:absolute;left:50%;top:330px;width:min(900px,120vw);height:520px;translate:-50% -50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc,#ff2d3f) 40%,transparent),transparent);pointer-events:none}
+.vhead{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.vhead h2{font-size:clamp(44px,6vw,88px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff33;background:none;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shelfbox{position:relative;margin-top:18px}
+.shelf{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px calc(50% - 80px) 8px;scrollbar-width:none;outline-offset:-3px}
+.shelf::-webkit-scrollbar{display:none}
+.it{flex:0 0 160px;scroll-snap-align:center;background:none;border:0;padding:0;display:grid;justify-items:center;gap:6px;cursor:pointer;opacity:.45;transform:scale(.8);transition:transform .35s,opacity .35s}
+.it.on{opacity:1;transform:scale(1)}
+.pf{position:relative;z-index:1;width:160px;aspect-ratio:9/14;border-radius:24px;overflow:hidden;background:#15151c;border:1px solid #ffffff22}
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.it.on .pf{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 34px #ff2d3f77}
+.ring2{width:150px;height:26px;margin-top:-16px;border-radius:50%;border:2px solid #34343e}
+.it.on .ring2{border-color:var(--red);box-shadow:0 0 22px var(--red),inset 0 0 14px var(--red)}
+.it .nm{font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.it .cl{font-size:13px;color:var(--mute);white-space:nowrap;margin-top:-4px}
+.it.on .nm{color:var(--ink)}
+.it .pr{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;margin-top:-2px}
+.arrow{position:absolute;top:150px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#050507cc;font-size:22px;cursor:pointer;z-index:2}
+.arrow.l{left:max(4vw,8px)}.arrow.r{right:max(4vw,8px)}
+.detail{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px 48px;align-items:start;margin-top:26px;padding-top:26px;border-top:1px solid #ffffff14}
+.gal{display:grid;gap:10px}
+.main{width:100%;aspect-ratio:4/5;border-radius:26px;overflow:hidden;border:1px solid #ffffff22;background:#111}
+.main img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.th{width:64px;height:64px;border-radius:14px;overflow:hidden;padding:0;border:2px solid #ffffff22;background:#111;cursor:pointer}
+.th.on{border-color:var(--red)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.info{display:grid;gap:16px;align-content:start}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:#ffffff14}
+.tag.red{background:var(--red);color:#fff}
+.detail h3{font-size:clamp(44px,5.4vw,80px)}
+.meta{margin:-6px 0 0;color:#d9dae2;font-size:18px}
+.caps{display:flex;flex-wrap:wrap;gap:6px}
+.cap{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:none;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.cap.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.price{font:400 clamp(34px,4vw,48px) Anton,Impact,sans-serif;white-space:nowrap}
+.price.q{font:600 18px Inter,sans-serif;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.add.ok{background:#fff;color:#050507;box-shadow:none}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+@media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.it{flex-basis:132px}.pf{width:132px}.ring2{width:124px}.shelf{padding-inline:calc(50% - 66px)}.arrow{top:125px}}
+</style>
+<section class="vit" id="vitrina">
+<div class="halo" id="halo"></div>
+<div class="wrap vhead">
+<div><h2>Equipos <em style="font-style:normal;color:var(--red)">en stock</em></h2><p class="note">Fotos reales de nuestros equipos seminuevos. Precios en pesos uruguayos.</p></div>
+<div class="tabs" role="group" aria-label="Línea"><button class="tab on" type="button" data-cond="todos">Todos</button><button class="tab" type="button" data-cond="pro">Línea Pro</button><button class="tab" type="button" data-cond="std">Línea estándar</button></div>
+</div>
+<div class="shelfbox">
+<button class="arrow l" id="prev" type="button" aria-label="Modelo anterior">‹</button>
+<div class="shelf" id="shelf" tabindex="0" aria-label="Equipos disponibles"></div>
+<button class="arrow r" id="next" type="button" aria-label="Modelo siguiente">›</button>
+</div>
+<div class="wrap"><div class="detail" id="detail"></div></div>
+</section>
+
+<style>
+.trade{background:linear-gradient(180deg,#0b0710,#050507);border-top:1px solid #ffffff12}
+.trade .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.trade h2{font-size:clamp(40px,5vw,72px)}
+.trade h2 em{font-style:normal;color:var(--red)}
+.trade p{font-size:18px;color:#d9dae2;max-width:40ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;max-width:520px;margin-top:20px}
+.pair figure{margin:0;display:grid;gap:8px}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:1px solid #ffffff22;display:block}
+.pair figure:last-child img{border-color:var(--red);box-shadow:0 0 26px #ff2d3f55}
+.pair figcaption{font-size:14px;font-weight:600;color:var(--mute);text-align:center}
+.pair .to{font:400 34px Anton,Impact,sans-serif;color:var(--red);text-shadow:0 0 14px #ff2d3f99}
+.form{display:grid;gap:14px;padding:24px;border-radius:24px;background:#0f0f16;border:1px solid #ffffff1a}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form input,.form select{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff2a;background:#07070b;font-size:16px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+@media(max-width:860px){.trade .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="trade" id="parte-de-pago">
+<div class="wrap">
+<div>
+<h2>Tu iPhone vale.<br><em>Usalo para pagar.</em></h2>
+<p>Permutamos desde iPhone 11 en adelante, más la diferencia. Completá estos datos y te mandamos la cotización por WhatsApp.</p>
+<div class="pair">
+<figure><img src="img/13-medianoche-1.jpg" alt="Un iPhone usado" loading="lazy"><figcaption>Tu iPhone</figcaption></figure>
+<span class="to" aria-hidden="true">→</span>
+<figure><img src="img/17pro-naranja-1.jpg" alt="Un iPhone nuevo" loading="lazy"><figcaption>El nuevo</figcaption></figure>
+</div>
+</div>
+<form class="form" id="tradeForm">
+<label for="tModel">Tu iPhone<input id="tModel" list="models" placeholder="Por ejemplo iPhone 13 Pro" autocomplete="off"></label>
+<datalist id="models"><option>iPhone 11</option><option>iPhone 11 Pro</option><option>iPhone 12</option><option>iPhone 12 Pro</option><option>iPhone 13</option><option>iPhone 13 Pro</option><option>iPhone 13 Pro Max</option><option>iPhone 14</option><option>iPhone 14 Pro</option><option>iPhone 14 Pro Max</option><option>iPhone 15</option><option>iPhone 15 Pro</option><option>iPhone 15 Pro Max</option><option>iPhone 16</option><option>iPhone 16 Pro</option><option>iPhone 16 Pro Max</option><option>iPhone 17</option><option>iPhone 17 Pro</option><option>iPhone 17 Pro Max</option></datalist>
+<div class="two">
+<label for="tCap">Capacidad<select id="tCap"><option>64 GB</option><option selected>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option></select></label>
+<label for="tBat">Batería (%)<input id="tBat" type="number" inputmode="numeric" min="50" max="100" placeholder="85"></label>
+</div>
+<label for="tState">Estado<select id="tState"><option>Impecable</option><option>Detalles mínimos de uso</option><option>Marcas de uso visibles</option><option>Pantalla o tapa con daño</option></select></label>
+<label for="tWant">¿Qué iPhone querés?<input id="tWant" placeholder="Por ejemplo iPhone 17 Pro 256 GB"></label>
+<a class="btn b-red" id="tSend" href="https://wa.me/" target="_blank" rel="noopener" aria-disabled="true">Pedir cotización por WhatsApp</a>
+</form>
+</div>
+</section>
+
+<style>
+.how{border-top:1px solid #ffffff12;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
+.how h2{font-size:clamp(40px,4.6vw,64px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.steps li{padding:22px;border-radius:20px;background:var(--surf);border:1px solid #ffffff14}
+.steps svg{width:52px;height:52px;margin-bottom:12px}
+.steps h3{font-size:28px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how wrap" id="como-comprar">
+<h2>Cómo comprar</h2>
+<ol class="steps">
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#ff2d3f" stroke-width="2"/><rect x="18" y="12" width="16" height="28" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="23" cy="18" r="2" fill="#fff"/></svg><h3>Elegí</h3><p>Sumá a tu pedido un modelo de la lista de precios o un equipo en stock.</p></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#ff2d3f" stroke-width="2"/><path d="M14 19a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9l-7 6v-6.4A5 5 0 0 1 14 28z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Pedí</h3><p>El botón arma el mensaje con todo el detalle y abre WhatsApp.</p></li>
+<li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none" stroke="#ff2d3f" stroke-width="2"/><path d="M13 21l13-7 13 7v12l-13 7-13-7z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 21l13 7 13-7M26 28v12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Recibí</h3><p>Retirás en Montevideo o en Salto, o te lo enviamos a cualquier parte del país.</p></li>
+</ol>
+</section>
+
+<style>
+.cta{position:relative;overflow:hidden;border-top:1px solid #ffffff12}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 85% 50%,#ff2d3f44,transparent 70%),radial-gradient(50% 120% at 15% 100%,#b31bff33,transparent 70%)}
+.cta .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(48px,6vw,84px)}
+.cta h2{font-size:clamp(40px,5vw,72px)}
+.cta p{margin:10px 0 0;font-size:18px;color:#d9dae2}
+.cta .ctas{display:flex;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid #ffffff14}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;font-size:14px;color:var(--mute)}
+footer a{color:var(--ink);font-weight:600}
+.fl{display:flex;align-items:center;gap:10px}
+.fl .mark{width:32px;height:32px}
+.fl .mark i{font-size:13px}
+</style>
+<section class="cta" id="contacto">
+<div class="wrap">
+<div><h2>¿Buscás otro modelo?</h2><p>Escribinos y te contamos qué hay disponible ahora.</p></div>
+<div class="ctas"><a class="btn b-red wa" href="https://wa.me/59892249092" target="_blank" rel="noopener">WhatsApp 092 249 092</a><a class="btn b-line wa2" href="https://wa.me/59894543543" target="_blank" rel="noopener">WhatsApp 094 543 543</a><a class="btn b-line" href="https://www.instagram.com/iphonemarket_uy/" target="_blank" rel="noopener">Instagram</a></div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<span class="fl"><span class="mark" aria-hidden="true"><i>iM</i></span><span><b style="color:var(--ink)">iPhone Market Uy</b> · Retiro en Montevideo y Salto · Envíos a todo el país</span></span>
+<span>WhatsApp <a class="wa" href="https://wa.me/59892249092" target="_blank" rel="noopener">092 249 092</a> · <a class="wa2" href="https://wa.me/59894543543" target="_blank" rel="noopener">094 543 543</a> · <a href="https://www.instagram.com/iphonemarket_uy/" target="_blank" rel="noopener">@iphonemarket_uy</a></span>
+<span>Tienda independiente. iPhone es una marca de Apple Inc.</span>
+</div>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:45}
+.ov[hidden]{display:none}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#0b0b10;border-left:1px solid #ffffff1a;z-index:50;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.cart.open{transform:none;visibility:visible;transition:transform .25s}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #ffffff1a}
+.ch h2{font-size:32px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:none;font-size:22px;cursor:pointer}
+.cbody{flex:1;overflow:auto;padding:4px 18px}
+.cbody ul{list-style:none;margin:0;padding:0}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff14}
+.mini{width:44px;height:58px;border-radius:10px;object-fit:cover;display:block}
+.lt b{display:block;font-weight:600}
+.lt span{font-size:14px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid #ffffff33;background:none;font-size:18px;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:600;color:var(--ink)}
+.lp{font-weight:700;white-space:nowrap}
+.none{padding:40px 0;text-align:center;color:var(--mute)}
+.cf{border-top:1px solid #ffffff1a;padding:14px 18px 18px;display:grid;gap:10px}
+.cf label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.cf input,.cf select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #ffffff2a;background:#07070b;font-size:16px;width:100%}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.two2 .btn{padding:0 12px;font-size:14px;min-height:46px}
+.ph0{display:grid;place-items:center;width:44px;height:58px;border-radius:10px;background:linear-gradient(135deg,#ff2d3f,#b31bff);font:800 15px Inter,sans-serif;color:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 28px Anton,Impact,sans-serif;padding-top:4px}
+.tot span:last-child{text-align:right;font-size:clamp(20px,6vw,28px)}
+#send[aria-disabled=true],#send2[aria-disabled=true]{opacity:.45;pointer-events:none}
+.st{margin:0;font-size:14px;color:var(--mute);min-height:1em}
+#raw{width:100%;min-height:120px;font-size:14px;border-radius:12px;border:1px solid #ffffff2a;background:#07070b;padding:10px}
+#raw[hidden]{display:none}
+.bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:41;min-height:56px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;align-items:center;justify-content:space-between;box-shadow:0 0 30px #ff2d3f77;cursor:pointer}
+@media(max-width:760px){body.has .bar{display:flex}body.has{padding-bottom:80px}body.lock .bar{display:none}}
+</style>
+<div class="ov" id="ov" hidden></div>
+<aside class="cart" id="cart" aria-label="Tu pedido" aria-hidden="true">
+<div class="ch"><h2>Tu pedido</h2><button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></div>
+<div class="cbody"><ul id="lines"></ul></div>
+<div class="cf">
+<label for="fName">Tu nombre<input id="fName" autocomplete="name" placeholder="Nombre y apellido"></label>
+<div class="two2"><label for="fPay">Pago<select id="fPay"><option>Efectivo</option><option>Transferencia bancaria</option><option>Mercado Pago (hasta 12 cuotas)</option></select></label><label for="fDel">Entrega<select id="fDel"><option>Retiro en Montevideo</option><option>Retiro en Salto</option><option>Envío al interior</option><option>Envío en Montevideo</option></select></label></div>
+<label for="fNote">Comentario (opcional)<input id="fNote" placeholder="Ciudad, horario, dudas"></label>
+<div class="tot"><span>Total</span><span id="total">US$ 0</span></div>
+<a class="btn b-red" id="send" href="https://wa.me/59892249092" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido al 092 249 092</a>
+<div class="two2"><a class="btn b-line" id="send2" href="https://wa.me/59894543543" target="_blank" rel="noopener" aria-disabled="true">O al 094 543 543</a><button class="btn b-line" id="copy" type="button">Copiar pedido</button></div>
+<p class="st" id="st" role="status"></p>
+<textarea id="raw" readonly hidden aria-label="Texto del pedido"></textarea>
+</div>
+</aside>
+<button class="bar" id="bar" type="button"><span id="barN">Ver pedido</span><span id="barT"></span></button>
+
+<script>
+{
+// WhatsApp: código de país + número, sin "+" ni el 0 inicial.
+const WA1 = '59892249092', WA2 = '59894543543';
+// Lista de precios (UYU; los nuevos también en USD)
+const NEW = [['iPhone 16',925],['iPhone 17',1025],['iPhone 17 Pro',1375],['iPhone 17 Pro Max',1475],['iPhone 18 Pro',1625],['iPhone 18 Pro Max',1725]];
+const USED = [['iPhone 11',10000],['iPhone 12',13000],['iPhone 13',16000],['iPhone 13 Pro',21000],['iPhone 14',19000],['iPhone 14 Pro',24000],['iPhone 14 Pro 256 GB',26000],['iPhone 14 Pro Max',27000],['iPhone 15',23000],['iPhone 15 Pro',29000],['iPhone 15 Pro 256 GB',31000],['iPhone 15 Pro Max 256 GB',33000],['iPhone 16',29000],['iPhone 16 Pro',33000],['iPhone 16 Pro 256 GB',35000],['iPhone 16 Pro Max 256 GB',39000],['iPhone 17 Pro',51000],['iPhone 17 Pro Max',55000]];
+// Equipos con foto (seminuevos). caps: [[GB o null, precio UYU], ...]; sin caps = precio a consultar.
+const P = [
+  {id:'17p-naranja',n:'iPhone 17 Pro',col:'Naranja cósmico',c:'#e8743b',line:'pro',cond:'usado',extra:'Casi nuevo · batería alta',caps:[[null,51000]],imgs:['17pro-naranja-1','17pro-naranja-2']},
+  {id:'17p-azul',n:'iPhone 17 Pro',col:'Azul profundo',c:'#3b5a9c',line:'pro',cond:'usado',extra:'Casi nuevo · batería alta',caps:[[null,51000]],imgs:['17pro-azul-1']},
+  {id:'16-blanco',n:'iPhone 16',col:'Blanco',c:'#f2f2f0',line:'std',cond:'usado',bat:89,caps:[[null,29000]],imgs:['16-blanco-1']},
+  {id:'15p-titanio',n:'iPhone 15 Pro',col:'Titanio natural',c:'#bdb5a8',line:'pro',cond:'usado',caps:[[128,29000],[256,31000]],imgs:['pro-titanio-1','pro-titanio-2','pro-titanio-3','pro-titanio-4']},
+  {id:'14p-dorado',n:'iPhone 14 Pro',col:'Dorado',c:'#e6cfa8',line:'pro',cond:'usado',caps:[[128,24000],[256,26000]],imgs:['14pro-dorado-1','14pro-dorado-2']},
+  {id:'13pm-grafito',n:'iPhone 13 Pro Max',col:'Grafito',c:'#6b7078',line:'pro',cond:'usado',imgs:['13promax-grafito-1']},
+  {id:'13p-azul',n:'iPhone 13 Pro',col:'Azul alpino',c:'#8aa3b8',line:'pro',cond:'usado',caps:[[null,21000]],imgs:['13pro-azul-1']},
+  {id:'13-verde',n:'iPhone 13',col:'Verde',c:'#3f7a5a',line:'std',cond:'usado',caps:[[null,16000]],imgs:['13-verde-1','13-verde-2']},
+  {id:'13-medianoche',n:'iPhone 13',col:'Medianoche',c:'#4a5262',line:'std',cond:'usado',caps:[[null,16000]],imgs:['13-medianoche-1','13-medianoche-2']},
+  {id:'11-verde',n:'iPhone 11',col:'Verde',c:'#a8d5c0',line:'std',cond:'usado',caps:[[null,10000]],imgs:['11-verde-1','11-verde-2']},
+  {id:'11-negro',n:'iPhone 11',col:'Negro',c:'#5a5a62',line:'std',cond:'usado',extra:'Con caja',caps:[[null,10000]],imgs:['11-negro-1']}
+];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const fmt = n => '$ ' + n.toLocaleString('es-UY');
+const fmtD = n => 'US$ ' + n.toLocaleString('es-UY');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gb = g => g >= 1024 ? (g / 1024) + ' TB' : g + ' GB';
+const src = m => 'img/' + m + '.jpg';
+const waLink = (n, t) => 'https://wa.me/' + n + '?text=' + encodeURIComponent(t);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const narrow = matchMedia('(max-width: 899px)');
+
+/* ---------- Portada: iPhone realista que flota y gira con el scroll ---------- */
+const story = $('#inicio'), stage = $('#stage'), p3 = $('#p3'), pool = $('#pool');
+const chaps = $$('.chap'), glows = $$('.g'), navs = $$('.chips-nav button');
+const CH = ['#ff2d3f', '#c2184f', '#e0577a', '#b31bff', '#ff2d3f'];
+let target = 0, cur = 0, active = 0, running = false;
+function setChap(i) {
+  active = i;
+  chaps.forEach((c, j) => c.classList.toggle('on', j === i));
+  glows.forEach((g, j) => g.classList.toggle('on', j === i));
+  navs.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+  stage.style.setProperty('--gl', CH[i]);
+}
+function pose(now) {
+  cur += (target - cur) * (reduce ? 1 : .08);
+  const bob = reduce ? 0 : Math.sin(now / 1100) * 9;
+  const ry = 200 + cur * 360;   // follows the scroll even with reduced motion; only the idle float is skipped
+  const rx = 6 + (reduce ? 0 : Math.sin(cur * Math.PI * 2) * 5 + Math.sin(now / 1700) * 1.5);
+  p3.style.transform = `translateY(${bob.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  pool.style.transform = `scale(${(1 + bob / 70).toFixed(3)})`;
+  pool.style.opacity = (.8 + bob / 45).toFixed(2);
+}
+function loop(now) { pose(now); if (running) requestAnimationFrame(loop); }
+function onScroll() {
+  const r = story.getBoundingClientRect();
+  target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+  const ref = innerHeight * (narrow.matches ? .78 : .5);
+  let best = 0, bd = 1e9;
+  chaps.forEach((c, i) => { const b = c.getBoundingClientRect(); const d = Math.abs((narrow.matches ? b.top + 130 : b.top + b.height / 2) - ref); if (d < bd) { bd = d; best = i; } });
+  if (best !== active) setChap(best);
+  if (reduce) pose(0);
+}
+navs.forEach((b, i) => b.addEventListener('click', () => chaps[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: narrow.matches ? 'start' : 'center'})));
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', onScroll);
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running) { running = true; requestAnimationFrame(loop); } else if (!v) running = false; });
+  io.observe(story);
+} else pose(0);
+
+/* ---------- Lista de precios ---------- */
+const slash = '<span class="sl2" aria-hidden="true">/</span>';
+$('#ptNew tbody').innerHTML = NEW.map((r, i) => `<tr><td>${slash}${esc(r[0])}</td><td class="num">${fmtD(r[1])}</td><td><button type="button" class="plus" data-id="N:${i}" aria-label="Agregar ${esc(r[0])} nuevo al pedido">+</button></td></tr>`).join('');
+$('#ptUsed tbody').innerHTML = USED.map((r, i) => `<tr><td>${slash}${esc(r[0])}</td><td class="num">${r[1].toLocaleString('es-UY')}</td><td><button type="button" class="plus" data-id="U:${i}" aria-label="Agregar ${esc(r[0])} seminuevo al pedido">+</button></td></tr>`).join('');
+$('#precios').addEventListener('click', e => {
+  const b = e.target.closest('.plus'); if (!b) return;
+  addLine(b.dataset.id, 0);
+  b.textContent = '✓'; b.classList.add('ok');
+  setTimeout(() => { b.textContent = '+'; b.classList.remove('ok'); }, 1200);
+});
+
+/* ---------- Vitrina ---------- */
+const sel = {};
+P.forEach(p => sel[p.id] = {k:0, im:0});
+let cond = 'todos', shown = [], curId = null, shelfRaf = 0;
+const shelf = $('#shelf');
+const from = p => p.caps ? (p.caps.length > 1 ? 'Desde ' : '') + fmt(Math.min(...p.caps.map(c => c[1]))) : 'Consultar precio';
+function renderShelf() {
+  shown = P.filter(p => cond === 'todos' || p.line === cond);
+  shelf.innerHTML = shown.map(p => `<button class="it" type="button" data-id="${p.id}" aria-label="${esc(p.n + ' ' + p.col)}"><span class="pf"><img src="${src(p.imgs[0])}" alt="" loading="lazy"></span><span class="ring2"></span><span class="nm">${esc(p.n)}</span><span class="cl">${esc(p.col)}</span><span class="pr">${from(p)}</span></button>`).join('');
+  shelf.scrollLeft = 0;
+  curId = null;
+  if (shown.length) setActive(shown[0].id); else $('#detail').innerHTML = '<p class="empty">No hay equipos en esta línea por ahora.</p>';
+}
+function setActive(id) {
+  if (id === curId) return;
+  curId = id;
+  $$('.it').forEach(el => el.classList.toggle('on', el.dataset.id === id));
+  renderDetail();
+}
+function renderDetail() {
+  const p = P.find(x => x.id === curId); if (!p) return;
+  const s = sel[p.id], cp = p.caps ? p.caps[s.k] : null;
+  $('#vitrina').style.setProperty('--sc', p.c);
+  const chips = [];
+  if (p.cond === 'nuevo') chips.push('<span class="tag red">Nuevo · sellado</span>');
+  if (p.cond === 'usado') chips.push(`<span class="tag">Seminuevo${p.bat ? ' · batería ' + p.bat + '%' : ''}</span>`);
+  if (p.extra) chips.push(`<span class="tag">${esc(p.extra)}</span>`);
+  chips.push('<span class="tag">Libre de compañía e iCloud</span>');
+  const ask = waLink(WA1, `¡Hola iPhone Market! Me interesa el ${p.n} ${p.col}${cp && cp[0] ? ' ' + gb(cp[0]) : ''} que vi en la web.${cp ? '' : ' ¿Me pasás el precio?'}`);
+  $('#detail').innerHTML = `<div class="gal"><div class="main"><img src="${src(p.imgs[s.im])}" alt="${esc(p.n + ' ' + p.col + ', foto ' + (s.im + 1))}"></div>
+${p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.map((m, i) => `<button type="button" class="th${i === s.im ? ' on' : ''}" data-a="img" data-i="${i}" aria-label="Foto ${i + 1}" aria-pressed="${i === s.im}"><img src="${src(m)}" alt=""></button>`).join('')}</div>` : ''}</div>
+<div class="info">
+<div class="chiprow">${chips.join('')}</div>
+<h3>${esc(p.n)}</h3><p class="meta">${esc(p.col)}${cp && cp[0] && p.caps.length === 1 ? ' · ' + gb(cp[0]) : ''}</p>
+${p.caps && p.caps.length > 1 ? `<div class="caps" role="group" aria-label="Capacidad">${p.caps.map((c, i) => `<button type="button" class="cap${i === s.k ? ' on' : ''}" data-a="cap" data-i="${i}" aria-pressed="${i === s.k}">${gb(c[0])}</button>`).join('')}</div>` : ''}
+${cp ? `<b class="price">${fmt(cp[1])}</b><p class="note" style="margin:-8px 0 0">Hasta 12 cuotas con Mercado Pago (10% de interés)</p>` : '<b class="price q">Precio a consultar</b>'}
+<div class="acts"><button type="button" class="btn b-red add" data-a="add">Agregar al pedido</button><a class="btn b-line" href="${ask}" target="_blank" rel="noopener">Consultar por este</a></div>
+</div>`;
+}
+function goTo(i) {
+  const items = $$('.it'); if (!items[i]) return;
+  items[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest'});
+  setActive(items[i].dataset.id);
+}
+shelf.addEventListener('scroll', () => {
+  if (shelfRaf) return;
+  shelfRaf = requestAnimationFrame(() => {
+    shelfRaf = 0;
+    const box = shelf.getBoundingClientRect(), mid = box.left + box.width / 2;
+    let best = null, bd = 1e9;
+    $$('.it').forEach(el => { const b = el.getBoundingClientRect(); const d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = el; } });
+    if (best) setActive(best.dataset.id);
+  });
+}, {passive: true});
+shelf.addEventListener('click', e => { const it = e.target.closest('.it'); if (it) goTo($$('.it').indexOf(it)); });
+shelf.addEventListener('keydown', e => {
+  const i = shown.findIndex(p => p.id === curId);
+  if (e.key === 'ArrowRight') { e.preventDefault(); goTo(Math.min(shown.length - 1, i + 1)); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.max(0, i - 1)); }
+});
+$('#prev').addEventListener('click', () => goTo(Math.max(0, shown.findIndex(p => p.id === curId) - 1)));
+$('#next').addEventListener('click', () => goTo(Math.min(shown.length - 1, shown.findIndex(p => p.id === curId) + 1)));
+$$('.tab').forEach(t => t.addEventListener('click', () => { $$('.tab').forEach(x => x.classList.toggle('on', x === t)); cond = t.dataset.cond; renderShelf(); }));
+$('#detail').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const p = P.find(x => x.id === curId), s = sel[p.id], a = b.dataset.a;
+  if (a === 'add') {
+    addLine(p.id, p.caps ? s.k : 0);
+    b.textContent = 'Agregado ✓'; b.classList.add('ok');
+    setTimeout(() => { b.textContent = 'Agregar al pedido'; b.classList.remove('ok'); }, 1300);
+    return;
+  }
+  const i = b.dataset.i;
+  if (a === 'img') s.im = +i; else s.k = +i;
+  renderDetail();
+  const nb = document.querySelector(`#detail [data-a="${a}"][data-i="${i}"]`);
+  if (nb) nb.focus();
+});
+/* ---------- Pedido ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('im-cart-v3') || '[]') || []; } catch (e) { cart = []; }
+function resolve(l) {
+  if (typeof l.id !== 'string') return null;
+  if (l.id.startsWith('N:')) { const r = NEW[+l.id.slice(2)]; return r && {name:r[0], sub:'Nuevo · sellado', kind:'nuevo, sellado', usd:r[1]}; }
+  if (l.id.startsWith('U:')) { const r = USED[+l.id.slice(2)]; return r && {name:r[0], sub:'Seminuevo', kind:'seminuevo', uyu:r[1]}; }
+  const p = P.find(x => x.id === l.id); if (!p) return null;
+  const cp = p.caps ? p.caps[l.k] : null; if (p.caps && !cp) return null;
+  return {name:p.n, sub:p.col + (cp && cp[0] ? ' · ' + gb(cp[0]) : '') + ' · seminuevo', kind:p.col + (cp && cp[0] ? ' ' + gb(cp[0]) : '') + ', seminuevo', uyu:cp ? cp[1] : null, img:p.imgs[0]};
+}
+cart = cart.filter(l => l && l.q > 0 && resolve(l));
+const save = () => { try { localStorage.setItem('im-cart-v3', JSON.stringify(cart)); localStorage.setItem('im-name', $('#fName').value); } catch (e) {} };
+try { $('#fName').value = localStorage.getItem('im-name') || ''; } catch (e) {}
+const lines = () => cart.map(l => ({l, r: resolve(l)}));
+const pr = x => x.r.usd ? fmtD(x.r.usd * x.l.q) : x.r.uyu ? fmt(x.r.uyu * x.l.q) : '';
+const totalTxt = L => { const d = L.reduce((a, x) => a + (x.r.usd || 0) * x.l.q, 0), u = L.reduce((a, x) => a + (x.r.uyu || 0) * x.l.q, 0), parts = []; if (d) parts.push(fmtD(d)); if (u) parts.push(fmt(u)); if (L.some(x => !pr(x))) parts.push(parts.length ? 'a consultar' : 'A consultar'); return parts.length ? parts.join(' + ') : fmt(0); };
+function message() {
+  const L = lines();
+  let t = '¡Hola iPhone Market! Quiero hacer este pedido:\n';
+  L.forEach(x => { t += `\n• ${x.l.q} × ${x.r.name} (${x.r.kind}) — ${pr(x) || 'precio a consultar'}`; });
+  t += '\n\nTotal: ' + totalTxt(L);
+  t += '\nPago: ' + $('#fPay').value + '\nEntrega: ' + $('#fDel').value;
+  const n = $('#fName').value.trim(), c = $('#fNote').value.trim();
+  if (n) t += '\nNombre: ' + n;
+  if (c) t += '\nComentario: ' + c;
+  return t;
+}
+function updateSend() {
+  const m = message();
+  [['#send', WA1], ['#send2', WA2]].forEach(([s, n]) => { const a = $(s); a.href = waLink(n, m); a.setAttribute('aria-disabled', cart.length ? 'false' : 'true'); });
+}
+function renderCart() {
+  const L = lines();
+  const n = L.reduce((a, x) => a + x.l.q, 0);
+  $('#lines').innerHTML = L.length ? L.map((x, i) => `<li class="ln" data-i="${i}">${x.r.img ? `<img class="mini" src="${src(x.r.img)}" alt="">` : '<span class="mini ph0" aria-hidden="true">iM</span>'}<div class="lt"><b>${esc(x.r.name)}</b><span>${esc(x.r.sub)}</span><div class="qty"><button type="button" data-q="-1" aria-label="Quitar uno">−</button><span>${x.l.q}</span><button type="button" data-q="1" aria-label="Agregar uno">+</button></div></div><b class="lp">${pr(x) || 'A consultar'}</b></li>`).join('')
+    : '<li class="none">Todavía no agregaste ningún iPhone.</li>';
+  $('#total').textContent = totalTxt(L);
+  const b = $('#badge'); b.textContent = n; b.hidden = !n;
+  $('#barN').textContent = 'Ver pedido (' + n + ')';
+  $('#barT').textContent = L.length ? totalTxt(L) : '';
+  document.body.classList.toggle('has', n > 0);
+  updateSend();
+}
+function addLine(id, k) {
+  const ex = cart.find(l => l.id === id && l.k === k);
+  if (ex) ex.q++; else cart.push({id, k, q:1});
+  save(); renderCart();
+  const b = $('#badge'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+function openCart() { $('#cart').classList.add('open'); $('#cart').setAttribute('aria-hidden', 'false'); $('#ov').hidden = false; document.body.classList.add('lock'); $('#closeCart').focus(); }
+function closeCart() { $('#cart').classList.remove('open'); $('#cart').setAttribute('aria-hidden', 'true'); $('#ov').hidden = true; document.body.classList.remove('lock'); $('#openCart').focus(); }
+$('#lines').addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]'); if (!b) return;
+  const i = +b.closest('.ln').dataset.i;
+  cart[i].q += +b.dataset.q;
+  if (cart[i].q <= 0) cart.splice(i, 1);
+  save(); renderCart();
+});
+$('#openCart').addEventListener('click', openCart);
+$('#bar').addEventListener('click', openCart);
+$('#closeCart').addEventListener('click', closeCart);
+$('#ov').addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#cart').classList.contains('open')) closeCart(); });
+['#fName', '#fNote', '#fPay', '#fDel'].forEach(s => $(s).addEventListener('input', () => { updateSend(); save(); }));
+$('#copy').addEventListener('click', () => {
+  if (!cart.length) { $('#st').textContent = 'Agregá al menos un iPhone para armar el pedido.'; return; }
+  const t = message();
+  const fail = () => { const r = $('#raw'); r.value = t; r.hidden = false; r.focus(); r.select(); $('#st').textContent = 'No se pudo copiar automáticamente. Copiá el texto de abajo.'; };
+  try { navigator.clipboard.writeText(t).then(() => { $('#st').textContent = 'Pedido copiado. Pegalo en el chat.'; }, fail); } catch (e) { fail(); }
+});
+
+/* ---------- Parte de pago ---------- */
+function updateTrade() {
+  const m = $('#tModel').value.trim();
+  let t = '¡Hola iPhone Market! Quiero cotizar mi iPhone como parte de pago:\n';
+  t += `\n• Modelo: ${m || '-'}\n• Capacidad: ${$('#tCap').value}\n• Batería: ${$('#tBat').value ? $('#tBat').value + '%' : 'no sé'}\n• Estado: ${$('#tState').value}`;
+  const w = $('#tWant').value.trim();
+  if (w) t += `\n\nMe interesa: ${w}`;
+  const a = $('#tSend'); a.href = waLink(WA1, t); a.setAttribute('aria-disabled', m ? 'false' : 'true');
+}
+['#tModel', '#tCap', '#tBat', '#tState', '#tWant'].forEach(s => $(s).addEventListener('input', updateTrade));
+$('#tradeForm').addEventListener('submit', e => e.preventDefault());
+
+/* ---------- Inicio ---------- */
+const hello = '¡Hola iPhone Market! Quería consultar por un iPhone.';
+$$('a.wa').forEach(a => a.href = waLink(WA1, hello));
+$$('a.wa2').forEach(a => a.href = waLink(WA2, hello));
+setChap(0);
+renderShelf();
+renderCart();
+updateTrade();
+onScroll();
+}
+</script>
+</body>
+</html>
