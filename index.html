@@ -267,14 +267,21 @@ button,input,select{font:inherit;color:inherit}
 .main img.fade{animation:imgIn .4s ease both}
 .price.fade{animation:imgIn .3s ease both}
 @keyframes imgIn{from{opacity:0;transform:scale(1.03)}}
-/* Con "menos movimiento" activado (Windows con animaciones apagadas): solo fundido de opacidad, sin desplazamientos */
-@keyframes fadeOnly{from{opacity:0}}
+/* La vitrina anima siempre, también con las animaciones de Windows apagadas (pedido del dueño):
+   la regla global de "menos movimiento" apaga todo con !important, así que acá se restablece solo para la vitrina */
 @media (prefers-reduced-motion:reduce){
-.vit{transition:--sc .6s ease!important}
-.detail>*{transition:opacity .2s ease!important}
-.detail.out>*{transform:none}
-.detail.in .gal,.detail.in .info>*{animation:fadeOnly .4s ease both!important}
-.main img.fade,.price.fade{animation:fadeOnly .3s ease both!important}
+.vit{transition:--sc .7s ease!important}
+.it{transition:transform .35s,opacity .35s!important}
+.detail>*{transition:opacity .16s ease,transform .16s ease!important}
+.detail.in .gal,.detail.in .info>*{animation:dIn .55s cubic-bezier(.2,.7,.2,1) both!important}
+.detail.in .info>:nth-child(2){animation-delay:.05s!important}
+.detail.in .info>:nth-child(3){animation-delay:.09s!important}
+.detail.in .info>:nth-child(4){animation-delay:.13s!important}
+.detail.in .info>:nth-child(5){animation-delay:.17s!important}
+.detail.in .info>:nth-child(6){animation-delay:.21s!important}
+.detail.in .info>:nth-child(7){animation-delay:.25s!important}
+.main img.fade{animation:imgIn .4s ease both!important}
+.price.fade{animation:imgIn .3s ease both!important}
 }
 @media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.it{flex-basis:132px}.pf{width:132px}.ring2{width:124px}.shelf{padding-inline:calc(50% - 66px)}.arrow{top:125px}}
 </style>
@@ -519,7 +526,7 @@ $('#precios').addEventListener('click', e => {
 /* ---------- Vitrina ---------- */
 const sel = {};
 P.forEach(p => sel[p.id] = {k:0, im:0});
-let cond = 'todos', shown = [], curId = null, shelfRaf = 0, swapT = 0, idleT = 0, lockT = 0, locked = false;
+let cond = 'todos', shown = [], curId = null, shelfRaf = 0, swapT = 0, idleT = 0, locked = false;
 const shelf = $('#shelf');
 const from = p => p.caps ? (p.caps.length > 1 ? 'Desde ' : '') + fmt(Math.min(...p.caps.map(c => c[1]))) : 'Consultar precio';
 function renderShelf() {
@@ -565,14 +572,29 @@ ${cp ? `<b class="price">${fmt(cp[1])}</b><p class="note" style="margin:-8px 0 0
 <div class="acts"><button type="button" class="btn b-red add" data-a="add">Agregar al pedido</button><a class="btn b-line" href="${ask}" target="_blank" rel="noopener">Consultar por este</a></div>
 </div>`;
 }
+// Desliza el estante con su propia animación: el scroll "smooth" del navegador
+// se vuelve instantáneo cuando Windows tiene las animaciones apagadas.
+let glideRaf = 0;
+function glide(to, ms) {
+  const from = shelf.scrollLeft, t0 = performance.now();
+  cancelAnimationFrame(glideRaf);
+  locked = true;                         // ignorar los equipos intermedios mientras se desliza
+  shelf.style.scrollSnapType = 'none';   // el imán del estante pelearía con las posiciones intermedias
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    shelf.scrollLeft = from + (to - from) * e;
+    if (k < 1) glideRaf = requestAnimationFrame(step);
+    else { shelf.style.scrollSnapType = ''; requestAnimationFrame(() => { locked = false; }); }
+  };
+  glideRaf = requestAnimationFrame(step);
+}
 function goTo(i) {
   const items = $$('.it'); if (!items[i]) return;
-  // mientras el estante se desliza hasta el elegido, ignorar los equipos intermedios
-  locked = true; clearTimeout(lockT); lockT = setTimeout(() => { locked = false; }, 700);
-  items[i].scrollIntoView({behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest'});
+  const b = items[i].getBoundingClientRect(), box = shelf.getBoundingClientRect();
+  const to = shelf.scrollLeft + (b.left + b.width / 2) - (box.left + box.width / 2);
+  glide(to, Math.min(650, 380 + Math.abs(to - shelf.scrollLeft) * .25));
   setActive(items[i].dataset.id);
 }
-shelf.addEventListener('scrollend', () => { locked = false; clearTimeout(lockT); });
 shelf.addEventListener('scroll', () => {
   if (locked || shelfRaf) return;
   shelfRaf = requestAnimationFrame(() => {
